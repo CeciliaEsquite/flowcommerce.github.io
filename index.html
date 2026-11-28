@@ -61,9 +61,36 @@
       display: none;
     }
   </style>
+  <script type="module" crossorigin src="/flowcommerce.github.io/assets/index-C244nRNw.js"></script>
 </head>
 <body class="antialiased selection:bg-[#1F609C]/15 selection:text-[#1F609C]">
   <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+<script>
+(function(){
+  document.addEventListener('click',function(event){
+    var target=event.target instanceof Element?event.target:null;
+    var link=target&&target.closest('a[data-flow-notice]');
+    if(!link)return;
+    event.preventDefault();
+    var kind=link.dataset.flowNotice;
+    var title=link.dataset.flowTitle||'FlowCommerce';
+    var dialog=document.createElement('dialog');
+    dialog.style.cssText='width:min(92vw,440px);border:0;border-radius:18px;padding:28px;color:#243C4C;box-shadow:0 24px 70px #172b3866;font-family:IBM Plex Sans,sans-serif;';
+    var close=document.createElement('button'); close.type='button'; close.textContent='×'; close.setAttribute('aria-label','Cerrar aviso'); close.style.cssText='float:right;border:0;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer;color:#243C4C;';
+    var icon=document.createElement('div'); icon.textContent='ℹ'; icon.style.cssText='display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#d9ead7;color:#4b8d4b;font-size:24px;';
+    var heading=document.createElement('h2'); heading.textContent=title; heading.style.cssText='font-size:21px;margin:18px 0 8px;';
+    var body=document.createElement('p'); body.style.cssText='color:#526875;line-height:1.65;font-size:14px;margin:0;';
+    if(kind==='legal') body.textContent='El documento de '+title.toLowerCase()+' todavía está en preparación para esta versión de la landing.';
+    else if(kind==='addon') body.textContent='La activación y contratación de complementos todavía no está habilitada. Puedes abrir el CRM para conocer la plataforma.';
+    else body.textContent='La contratación y las pruebas de planes de pago todavía no están habilitadas. Puedes crear una cuenta gratis mientras se prepara esta función.';
+    var actions=document.createElement('div'); actions.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;';
+    if(kind!=='legal') {var action=document.createElement('a'); action.href=kind==='addon'?'https://flow-commerce-theta.vercel.app/login':'https://flow-commerce-theta.vercel.app/registro'; action.textContent=kind==='addon'?'Abrir el CRM':'Crear cuenta gratis'; action.style.cssText='background:#1f609c;color:white;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:600;font-size:13px;'; actions.append(action);}
+    var back=document.createElement('button'); back.type='button'; back.textContent='Volver a la landing'; back.style.cssText='background:white;border:1px solid #d8e1e7;color:#243c4c;padding:11px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;';
+    function finish(){dialog.close();dialog.remove();}
+    close.addEventListener('click',finish);back.addEventListener('click',finish);dialog.addEventListener('click',function(e){if(e.target===dialog)finish();});
+    actions.append(back); dialog.append(close,icon,heading,body,actions); document.body.append(dialog); dialog.showModal(); close.focus();
+  });
+})();
+</script>
 </body>
 </html>
